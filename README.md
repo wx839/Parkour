@@ -124,67 +124,39 @@ press 1: Not use free camera (default)
 
 ## How to Deploy sim2sim or sim2real
 
-it is a future work, i will open this repo as soon as possible
+1️⃣ 创建 Python 虚拟环境
+创建虚拟环境（Python 3.10）：
+conda create -n parkour python=3.10
+激活虚拟环境：
+conda activate parkour
 
-* [x] sim2sim: isaaclab to mujoco
+2️⃣ 安装 PyTorch 2.5.1 + torchvision 0.20.1，CUDA 12.1
+pip install torch2.5.1 torchvision0.20.1 --index-url https://download.pytorch.org/whl/cu121
 
-* [ ] sim2real: isaaclab to real world
+3️⃣ 安装 Isaac Sim 4.5.0
+pip install 'isaacsim[all,extscache]==4.5.0' --extra-index-url https://pypi.nvidia.com
+isaacsim #验证安装
 
-see this [repo](https://github.com/CAI23sbP/go2_parkour_deploy)
+4️⃣ 安装 IsaacLab 2.1.0
+克隆 IsaacLab 仓库：
+git clone https://github.com/isaac-sim/IsaacLab.git
+cd IsaacLab/
+查看可用版本：
+git tag
+切换到指定版本 v2.1.0：
+git checkout v2.1.0
+安装 IsaacLab：
+./isaaclab.sh --install
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task=Isaac-Ant-v0 --headless #验证安装
 
-
-### TODO list
-
-* [x] Opening code for training Teacher model  
-
-* [x] Opening code for training Distillation 
-
-* [x] Opening code for deploying policy in IsaacLab by demo: code refer [site](https://isaac-sim.github.io/IsaacLab/main/source/overview/showroom.html)  
-
-* [x] Opening code for deploying policy by sim2sim (mujoco)
-
-* [ ] Opening code for deploying policy in real world 
-
-## Citation
-
-If you use this code for your research, you **must** cite the following paper:
-
-```
-@article{cheng2023parkour,
-title={Extreme Parkour with Legged Robots},
-author={Cheng, Xuxin and Shi, Kexin and Agarwal, Ananye and Pathak, Deepak},
-journal={arXiv preprint arXiv:2309.14341},
-year={2023}
-}
-```
-
-```
-@article{mittal2023orbit,
-   author={Mittal, Mayank and Yu, Calvin and Yu, Qinxi and Liu, Jingzhou and Rudin, Nikita and Hoeller, David and Yuan, Jia Lin and Singh, Ritvik and Guo, Yunrong and Mazhar, Hammad and Mandlekar, Ajay and Babich, Buck and State, Gavriel and Hutter, Marco and Garg, Animesh},
-   journal={IEEE Robotics and Automation Letters},
-   title={Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments},
-   year={2023},
-   volume={8},
-   number={6},
-   pages={3740-3747},
-   doi={10.1109/LRA.2023.3270034}
-}
-```
-
-```
-Copyright (c) 2025, Sangbaek Park
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software …
-
-The use of this software in academic or scientific publications requires
-explicit citation of the following repository:
-
-https://github.com/CAI23sbP/Isaaclab_Parkour
-```
-
-## contact us 
-
-```
-sbp0783@hanyang.ac.kr
-```
+5️⃣ 安装 IsaacLab_Parkour
+注意：必须安装在 IsaacLab 目录下
+克隆仓库：
+cd IsaacLab
+git clone https://github.com/CAI23sbP/Isaaclab_Parkour.git
+安装仓库：
+cd Isaaclab_Parkour
+pip install -e .
+安装 parkour_tasks 子模块：
+cd parkour_tasks
+pip install -e .
