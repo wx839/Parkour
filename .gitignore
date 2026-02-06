@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.egg-info/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Outputs and logs
+logs/
+outputs/
+output/
+wandb/
+*.log*
+
+# Data and checkpoints
+datasets/
+.pretrained_checkpoints/
+
+# OS
+.DS_Store
